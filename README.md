@@ -12,6 +12,10 @@
 ![Auth](https://img.shields.io/badge/Auth-Token%20based-FF9800)
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3DDC84?logo=android&logoColor=white)
 
+### 🚀 [Open the live demo](https://mdfarhadhossenimon.netlify.app/task-manager/)
+
+The demo uses sample data. Sign in with any email and a password of 7 or more characters.
+
 </div>
 
 ---
@@ -64,6 +68,8 @@ The **Task Manager** app helps you organize your work by moving tasks through fo
 
 All URLs live in `lib/data/utils/urls.dart`.
 
+> ⚠️ This course server was offline when last checked in December 2026, so run the app in demo mode (see below).
+
 ## 🛠️ Tech Stack
 
 | Purpose | Package |
@@ -103,6 +109,9 @@ flutter pub get
 
 # Run
 flutter run
+
+# Run with sample data, without the server
+flutter run --dart-define=DEMO_MODE=true
 ```
 
 **Requirements:** Flutter SDK with Dart `^3.5.3`.

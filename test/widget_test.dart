@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:project01/main.dart';
+import 'package:project01/data/services/demo_client.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  const base = 'http://server/api/v1';
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('Demo API creates, moves and deletes tasks', () async {
+    final client = DemoApi().client;
+    Future<List> tasks(String status) async => jsonDecode(
+        (await client.get(Uri.parse('$base/listTaskByStatus/$status')))
+            .body)['data'];
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    final created = await client.post(
+      Uri.parse('$base/createTask'),
+      body: jsonEncode({'title': 'Test', 'description': 'A task'}),
+    );
+    final id = jsonDecode(created.body)['data']['_id'];
+    expect((await tasks('New')).first['title'], 'Test');
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await client.get(Uri.parse('$base/updateTaskStatus/$id/Completed'));
+    expect((await tasks('New')).any((task) => task['_id'] == id), isFalse);
+    expect((await tasks('Completed')).any((task) => task['_id'] == id), isTrue);
+
+    await client.get(Uri.parse('$base/deleteTask/$id'));
+    expect((await tasks('Completed')).any((task) => task['_id'] == id), isFalse);
   });
 }

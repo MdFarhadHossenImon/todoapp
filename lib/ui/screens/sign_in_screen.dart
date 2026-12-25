@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:project01/data/models/login_model.dart';
 import 'package:project01/data/models/network_response.dart';
+import 'package:project01/data/services/demo_client.dart';
 import 'package:project01/data/services/network_caller.dart';
 import 'package:project01/data/utils/urls.dart';
 import 'package:project01/ui/controllers/auth_controller.dart';
@@ -47,6 +48,11 @@ class _SignInScreenState extends State<SignInScreen> {
                       ?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 24),
+                if (demoMode) ...[
+                  const Text('Demo mode: sign in with any email and a '
+                      'password of 7 or more characters.'),
+                  const SizedBox(height: 16),
+                ],
                 _buildSignInForm(),
                 const SizedBox(height: 24),
                 Center(
